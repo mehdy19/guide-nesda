@@ -401,6 +401,44 @@
     .intro-card{padding:32px 22px;}
     .intro-logo{height:44px;}
   }
+
+  /* tips */
+  body{padding-bottom:70px;}
+  .tips-fab{
+    position:fixed; inset-inline-end:16px; bottom:16px; z-index:20;
+    background:var(--text); color:#fff; border:none; border-radius:30px;
+    padding:12px 20px; font-family:'Cairo', sans-serif; font-weight:700; font-size:14px;
+    cursor:pointer; box-shadow:0 8px 20px -8px rgba(0,0,0,.45);
+  }
+  dialog.tips{
+    width:min(680px, calc(100% - 24px)); max-height:85vh; padding:0;
+    border:1px solid var(--line); border-radius:18px; color:var(--text);
+    background:var(--panel); direction:rtl; overflow:auto;
+  }
+  dialog.tips::backdrop{background:rgba(30,35,38,.55);}
+  .tips-head{
+    position:sticky; top:0; z-index:1; background:var(--panel);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:16px 18px; border-bottom:1px solid var(--line);
+  }
+  .tips-head h2{margin:0; font-family:'Cairo', sans-serif; font-size:18px;}
+  .tips-body{padding:14px 16px 18px; display:grid; gap:10px;}
+  .phase{background:#fff; border:1px solid var(--line); border-radius:12px;}
+  .phase summary{
+    display:flex; align-items:center; gap:10px; cursor:pointer; list-style:none;
+    padding:13px 14px; font-family:'Cairo', sans-serif; font-weight:700; font-size:15px;
+  }
+  .phase summary::-webkit-details-marker{display:none;}
+  .phase summary::after{content:"+"; margin-inline-start:auto; color:var(--brand-dark); font-size:20px;}
+  .phase[open] summary::after{content:"−";}
+  .phase-num{
+    flex:none; width:26px; height:26px; border-radius:8px; background:var(--brand); color:#fff;
+    display:inline-flex; align-items:center; justify-content:center; font-size:13px;
+  }
+  .phase ul{margin:0; padding:0 14px 8px; list-style:none;}
+  .phase li{border-top:1px solid var(--line); padding:10px 0;}
+  .phase li b{font-size:14.5px; color:var(--brand-dark);}
+  .phase li p{margin:4px 0 0; font-size:14.5px; line-height:1.85;}
 </style>
 </head>
 <body>
@@ -415,7 +453,7 @@
     <h1 class="intro-title">دليلك خطوة بخطوة نحو تمويل مشروعك</h1>
     <p class="intro-sub">من فكرة المشروع إلى استلام العتاد والانطلاق في النشاط — مسار تفاعلي كامل يرافقك عبر إجراءات NESDA و CDE، مع تفرّعات بحسب اختياراتك في كل مرحلة.</p>
     <div class="intro-features">
-      <div class="feat"><span class="feat-dot"></span>أكثر من 30 خطوة موثّقة</div>
+      <div class="feat"><span class="feat-dot"></span>أكثر من 40 خطوة موثّقة</div>
       <div class="feat"><span class="feat-dot"></span>مسارات مختلفة حسب اختيارك</div>
       <div class="feat"><span class="feat-dot"></span>إمكانية الرجوع والتقدّم بحرية</div>
     </div>
@@ -442,6 +480,69 @@
 </div>
 
 <footer class="copyright">جميع الحقوق محفوظة © Taher Mehdi 2026</footer>
+
+<button type="button" class="tips-fab" data-open-tips aria-haspopup="dialog">💡 نصائح إضافية</button>
+
+<dialog class="tips" id="tipsDialog" aria-labelledby="tipsTitle">
+  <div class="tips-head">
+    <h2 id="tipsTitle">معلومات ونصائح إضافية</h2>
+    <button type="button" class="track-btn" id="tipsClose">إغلاق ✕</button>
+  </div>
+  <div class="tips-body">
+    <details class="phase" data-phase="1">
+      <summary><span class="phase-num">1</span><span>التهيئة والانطلاقة الذهنية والمالية</span></summary>
+      <ul>
+        <li><b>سيولة احتياطية</b><p>في مستهل الإجراءات، يُستحسن تخصيص سيولة احتياطية إضافية إلى جانب المساهمة الشخصية، لتغطية رسوم المعاملات الإدارية والنفقات اليومية خلال مرحلة التأسيس.</p></li>
+        <li><b>استمتع بالرحلة</b><p>ريادة الأعمال ليست بساطًا أحمر، بل رحلة مليئة بالتحديات؛ الأفضل أن تستمتع بالرحلة وتشتغل عليها، لا أن تجلس مكتوف اليدين وتنتظر نتائج مبهرة.</p></li>
+        <li><b>ابدأ صغيرًا</b><p>لا تكلف نفسك في أمور لا داعي لها؛ ابدأ صغيرًا واكبر مع الوقت. كل المشاريع الناجحة بدأت صغيرة ثم توسعت، فالأفضل أن تبدأ بالأساسيات فقط، وكل ما هو كمالي يمكنك الحصول عليه بعد استقرار مشروعك.</p></li>
+      </ul>
+    </details>
+    <details class="phase" data-phase="2">
+      <summary><span class="phase-num">2</span><span>إعداد دراسة المشروع واختيار الموردين</span></summary>
+      <ul>
+        <li><b>اعرف دراستك</b><p>احرص قبل تقديم الدراسة إلى الوكالة على أن تكون على دراية بكل تفاصيلها وتفاصيل مشروعك. الأفضل أن تعدّها بنفسك، وإذا لم تكن مختصًا فاختر شخصًا مختصًا لإعدادها مع توجيهه في كل ما يخص الأمور التشغيلية لمشروعك.</p></li>
+        <li><b>قارن الأسعار</b><p>تفحّص أسعار عتادك عند أكثر من مورد، وقارن بين الأسعار والجودة واختر ما يناسبك.</p></li>
+        <li><b>احذر موردي الواجهة</b><p>احذر من الموردين الذين ليست لديهم أي معدات ولديهم فقط مكاتب كواجهات ويعدونك بتوفير كل العتاد الذي تحتاجه؛ يجب أن ترى العتاد الذي في الفاتورة وتفحصه قبل اعتماد المورد.</p></li>
+        <li><b>الضمانات وخدمات ما بعد البيع</b><p>لا تركز على السعر فقط؛ اسأل عن مدة الضمان (Garantie)، وتوفر قطع الغيار، وخدمة التركيب والتكوين على الآلات، واكتبها بوضوح في الفاتورة الشكلية أو العقد.</p></li>
+      </ul>
+    </details>
+    <details class="phase" data-phase="3">
+      <summary><span class="phase-num">3</span><span>اللجنة والملف الإداري والجبائي</span></summary>
+      <ul>
+        <li><b>التفاصيل التقنية</b><p>قبل اجتياز اللجنة، تأكد أنك على دراية بأدق التفاصيل التقنية لمشروعك.</p></li>
+        <li><b>الفترة الصباحية</b><p>يُفضّل إنجاز المعاملات الإدارية صباحًا، إذ إن بعض الموظفين المعنيين بدراسة الملفات أو البتّ فيها يكونون مرتبطين بمهام ميدانية خارج الإدارة خلال الدوام المسائي.</p></li>
+        <li><b>حافظ على هدوئك</b><p>عند مواجهة التحديات الإدارية لا تنفعل، فهي جزء من مسار ريادة الأعمال، ومهمتك إيجاد الحلول لا تضييع الوقت في انفعالات لا جدوى منها.</p></li>
+        <li><b>النظام الضريبي الحقيقي</b><p>إذا كان المشروع لا يتطلب النظام الحقيقي فلا تختره، لأنه ينتج عنه تكاليف إضافية لاحقة؛ فهو نظام مصمم للأعمال التي يفوق رقم أعمالها السنوي 8 ملايين دج، ويلزمك بالتصريح الشهري <bdi>G50</bdi> وبمحاسب دائم يتكفل بالتصاريح الشهرية.</p></li>
+        <li><b>لا توقّع دون قراءة</b><p>قبل إمضاء أي عقد أو وثيقة (كراء، توريد، بنك، شراكة، أو التزامات إدارية)، اقرأ كل البنود بعناية وتأكد من مطابقتها لطبيعة نشاطك وشروطك؛ فإمضاؤك يُلزمك قانونيًا حتى بالبنود التي لم تنتبه لها أو لم تقرأها.</p></li>
+      </ul>
+    </details>
+    <details class="phase" data-phase="4">
+      <summary><span class="phase-num">4</span><span>التمويل واستلام العتاد والأرشفة</span></summary>
+      <ul>
+        <li><b>مهلة التسديد</b><p>يبدأ احتساب الـ18 شهرًا قبل أول شطر من التسديد من يوم استلام الشيك الثاني.</p></li>
+        <li><b>لا تعدّل قائمة العتاد عشوائيًا</b><p>التزم بالعتاد الأساسي المتفق عليه في الدراسة؛ أي تغيير بعد موافقة اللجنة يتطلب إجراءات وملاحق قد تؤخر استلام التمويل أشهرًا إضافية.</p></li>
+        <li><b>احتفظ بالأصول</b><p>احتفظ بأصل كل وثيقة تتحصل عليها من البنك أو الوكالة أو المورد أو الموثق أو أي طرف، وقدّم نسخة منها. وإذا طُولبت بتقديم الأصل فاحرص على أن تكون لديك نسخة منه.</p></li>
+        <li><b>أرشيف رقمي مزدوج</b><p>إلى جانب الأصول الورقية، صوّر كل الوثائق والفواتير والعقود بالهاتف أو الماسح الضوئي (Scan) وارفعها على سحابة إلكترونية (مثل Google Drive) مرتبة في مجلدات: الوكالة، البنك، الضرائب، الموردون، الكراء.</p></li>
+        <li><b>تأمين المحل والعتاد</b><p>لا تكتفِ بوثيقة التأمين <bdi>(Assurance multirisques)</bdi> كإجراء شكلي للملف؛ راجع ما تغطيه فعليًا (الحريق، السرقة، الأعطال)، لأن فقدان العتاد في بداية المشروع قد يوقف النشاط بالكامل مع بقاء التزام التسديد.</p></li>
+      </ul>
+    </details>
+    <details class="phase" data-phase="5">
+      <summary><span class="phase-num">5</span><span>التشغيل، المبيعات، والتوظيف</span></summary>
+      <ul>
+        <li><b>ابحث عن العملاء مبكرًا</b><p>استغل فترة انتظار الإجراءات البنكية ووصول العتاد في بناء شبكتك، واختبار التسويق الأولي، وجلب أول قائمة زبائن أو عقود مبدئية حتى يبدأ المشروع بإيرادات منذ الأسبوع الأول لتشغيله.</p></li>
+        <li><b>لا توظّف عشوائيًا</b><p>لا تتحمل رواتب ثابتة بدوام كامل قبل التأكد من انتظام المبيعات؛ اعتمد في المرحلة الأولى على مجهودك أو على العمل بالمهمة أو الدوام الجزئي لحماية السيولة.</p></li>
+        <li><b>افصل ماليتك عن مالية المشروع</b><p>حدّد لنفسك «أجرًا ثابتًا ومتواضعًا» منذ البداية، ولا تسحب من صندوق المشروع لتغطية مصاريفك الشخصية بشكل عشوائي حتى لو كنت المالك الوحيد.</p></li>
+      </ul>
+    </details>
+    <details class="phase" data-phase="6">
+      <summary><span class="phase-num">6</span><span>المتابعة الجبائية والاستعداد للتسديد</span></summary>
+      <ul>
+        <li><b>احترم الآجال الجبائية</b><p>حتى في فترة الإعفاء الضريبي أو قبل أول عملية بيع، قدّم التصاريح المطلوبة في وقتها (ولو بـ«صفر» أو <bdi>Néant</bdi>) لتفادي الغرامات التلقائية المتراكمة.</p></li>
+        <li><b>خطة لأول شطر تسديد</b><p>لا تنتظر الشهر الـ18 لتفكر في التسديد؛ ابدأ من الشهر الأول بتخصيص نسبة ثابتة من كل مدخول (ولو صغيرة) في حساب جانبي لتجميع أول شطر.</p></li>
+      </ul>
+    </details>
+  </div>
+</dialog>
 
 <script>
 /* ============ DATA: step graph ============ */
@@ -685,7 +786,8 @@ const steps = {
       <li>الدفع يتم عبر إيداع المبلغ في حساب الموثّق، الذي يحوّله لاحقًا إلى حساب المؤجّر</li>
       <li>الدفع لا يكون فوريًا، وقد يستغرق حتى 3 أشهر</li>
     </ul>
-    <p>توقّع عقد الإيجار مع المؤجّر عند الموثّق.</p>`,
+    <p>توقّع عقد الإيجار مع المؤجّر عند الموثّق.</p>
+    <div class="note">إذا كان المشروع <b>شركة</b>، يُحرَّر العقد باسم الشركة قيد التأسيس وليس باسم صاحب المشروع.</div>`,
     next:"site_inspection"
   },
 
@@ -932,41 +1034,77 @@ const steps = {
     num:37,
     content:`<p>تقوم بإعداد <b>الرهن الحيازي</b> للعتاد عند موثّق، مع إعلامه أن مصاريف الرهن الحيازي ستُدفع من طرف وكالة NESDA.</p>
     <div class="note">مصاريف الرهن الحيازي تدخل في إطار مصاريف التأسيس في هيكلة القرض.</div>`,
+    next:"pledge_court"
+  },
+
+  pledge_court:{
+    title:"تسجيل الرهن الحيازي في المحكمة",
+    num:38,
+    content:`<p>بعد إعداد الرهن الحيازي، يجب <b>تسجيله في المحكمة</b>.</p>`,
     next:"pledge_deposit"
   },
 
   pledge_deposit:{
-    title:"إيداع نسخة الرهن الحيازي",
-    num:38,
-    content:`<p>بعد إعداد الرهن الحيازي، يجب إيداع نسخة منه لدى كل من البنك والوكالة.</p>`,
+    title:"إيداع نسخة الرهن وشيك الموثّق",
+    num:39,
+    content:`<p>أودع نسخة من الرهن الحيازي لدى كل من <b>البنك</b> و<b>الوكالة</b>.</p>
+    <p>بعدها تستلم الشيك الخاص بمصاريف الموثّق للرهن الحيازي وتقدّمه له.</p>`,
     next:"second_check"
   },
 
   second_check:{
-    title:"الشيك الثاني وشيك التأمين",
-    num:39,
-    content:`<p>انتظر جاهزية الشيك الثاني بنسبة <b>90%</b> من قيمة العتاد، بالإضافة إلى الشيك الخاص بالتأمين، وقدّم كل شيك لصاحبه.</p>`,
+    title:"الشيك الثاني",
+    num:40,
+    content:`<p>انتظر جاهزية الشيك الثاني بنسبة <b>90%</b> من قيمة العتاد، وقدّم كل شيك لصاحبه.</p>
+    <div class="note">يبدأ احتساب مهلة <b>18 شهرًا</b> قبل أول شطر من التسديد من يوم استلام الشيك الثاني.</div>`,
+    next:"insurance_check"
+  },
+
+  insurance_check:{
+    title:"شيك التأمين على العتاد",
+    num:41,
+    content:`<p>قدّم طلب <b>مصاريف التأمين</b> لدى الوكالة وانتظر جاهزية الشيك الخاص بالتأمين على العتاد. بعد أن يجهز، قدّمه إلى وكالة التأمين واطلب منها <b>ثلاث نسخ</b> من:</p>
+    <div class="doc-list">
+      <div class="item"><span><b>عقد التأمين</b> <bdi>(Contrat d'assurance)</bdi></span></div>
+      <div class="item"><span><b>ملحق الحلول المحلّ</b> <bdi>(Avenant de subrogation)</bdi>: وثيقة توقّعها مع شركة التأمين لتفويضها بمطالبة الطرف المسؤول أو المتسبب بالضرر بعد تعويضك</span></div>
+      <div class="item"><span><b>نسخة من الشيك مع إشعار أو وصل استلام</b> <bdi>(Copie de chèque avec accusé de réception)</bdi></span></div>
+    </div>
+    <div class="note">توزَّع النسخ الثلاث: واحدة <b>للبنك</b>، وواحدة <b>للوكالة</b>، وواحدة <b>لصاحب المشروع</b>.</div>`,
     next:"social_security"
   },
 
   social_security:{
     title:"الصندوق الوطني للضمان الاجتماعي",
-    num:40,
-    content:`<p>استلم شيك الاشتراك في الصندوق الوطني للضمان الاجتماعي لغير الأجراء، وقدّمه للصندوق.</p>
+    num:42,
+    content:`<p>قدّم طلبًا للحصول على الشيك الخاص بالاشتراك في <b>الصندوق الوطني للضمان الاجتماعي لغير الأجراء</b>، ثم قدّمه للصندوق.</p>
     <div class="note">هذا المبلغ يدخل في إطار مصاريف التأسيس في هيكلة القرض.</div>`,
+    next:"working_capital"
+  },
+
+  working_capital:{
+    title:"شيك رأس المال العامل (اختياري)",
+    num:43,
+    content:`<p>إذا رغبت في شراء <b>المواد الأولية</b> قبل بدء التشغيل، قدّم طلبًا للحصول على شيك رأس المال العامل.</p>
+    <ul>
+      <li>يجب إثبات ذلك عبر <b>فاتورة شكلية</b>.</li>
+      <li>بعد الحصول على الشيك، قدّمه إلى المورد حتى يسلّمك المواد الأولية التي تحتاجها.</li>
+    </ul>
+    <div class="note">إذا لم تكن بحاجة إلى رأس المال العامل، انتقل مباشرة إلى الخطوة التالية.</div>`,
     next:"finish_line"
   },
 
   finish_line:{
     title:"الخطوة الأخيرة",
-    num:41,
-    content:`<p>هنا تكون قد استكملت كل إجراءات التمويل، ويمكنك البدء بنشاطك <b>فورًا</b>.</p>`,
+    num:44,
+    content:`<p>هنا تكون قد استكملت كل إجراءات التمويل، ويمكنك البدء بنشاطك <b>فورًا</b>.</p>
+    <div class="note">قبل الانطلاق، اطّلع على <b>النصائح الإضافية</b> حول التشغيل والمبيعات والالتزامات الجبائية والاستعداد للتسديد.</div>
+    <button type="button" class="btn btn-ghost" data-open-tips="5">عرض نصائح التشغيل والمبيعات</button>`,
     isFinal:true
   }
 };
 
 /* ordered "backbone" ids used to compute a rough progress % (branches share numbering already) */
-const totalStagesEstimate = 41;
+const totalStagesEstimate = 44;
 
 /* ============ STATE ============ */
 let history = [];      // stack of visited step ids (for back navigation)
@@ -1016,6 +1154,9 @@ function render(id){
       </button>`;
     });
     html += `</div>`;
+    if(history.length){
+      html += `<div class="nav-row"><button class="btn btn-ghost" id="backBtn">الخطوة السابقة</button></div>`;
+    }
   } else {
     html += `<div class="nav-row">
       <button class="btn btn-ghost" id="backBtn" ${history.length===0 ? "disabled":""}>الخطوة السابقة</button>
@@ -1070,6 +1211,20 @@ document.getElementById("restartBtn").addEventListener("click", ()=>{
   render("idea_check");
   window.scrollTo({top:0, behavior:"smooth"});
 });
+
+/* tips dialog — reachable from any screen */
+const tipsDialog = document.getElementById("tipsDialog");
+document.addEventListener("click", e=>{
+  const opener = e.target.closest("[data-open-tips]");
+  if(!opener) return;
+  const phase = opener.getAttribute("data-open-tips");
+  if(phase){
+    tipsDialog.querySelectorAll(".phase").forEach(p=> p.open = p.dataset.phase === phase);
+  }
+  tipsDialog.showModal();
+});
+document.getElementById("tipsClose").addEventListener("click", ()=> tipsDialog.close());
+tipsDialog.addEventListener("click", e=>{ if(e.target === tipsDialog) tipsDialog.close(); });
 
 /* intro screen handoff */
 document.getElementById("startBtn").addEventListener("click", ()=>{
